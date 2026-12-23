@@ -1,8 +1,31 @@
 // Prepara il messaggio WhatsApp con date, persone e camere. Non salva e non invia niente da solo.
+// La lingua è quella della pagina: <html lang="it"> oppure <html lang="en">.
+const t = {
+  it: {
+    date: 'it-IT', persone: ['persona', 'persone'], adulti: ['adulto', 'adulti'], bambini: ['bambino', 'bambini'], camere: ['camera', 'camere'], e: ' e ',
+    pieno: (p, c) => `${p} persone in ${c} camere: di più non ne entrano.`,
+    minime: (p, c) => `Per ${p} persone servono almeno ${c} camere.`,
+    grande: p => `La camera più grande ospita ${p} persone.`,
+    periodo: (a, b) => `dal ${a} al ${b}`,
+    una: (camera, date, chi) => `Ciao, la camera ${camera} è libera ${date} per ${chi}?`,
+    posto: (date, chi, camere) => `Ciao, avete posto ${date} per ${chi}, in ${camere}?`,
+    prova: ' (Prova dal sito dimostrativo La Vista)',
+  },
+  en: {
+    date: 'en-GB', persone: ['guest', 'guests'], adulti: ['adult', 'adults'], bambini: ['child', 'children'], camere: ['room', 'rooms'], e: ' and ',
+    pieno: (p, c) => `${p} guests in ${c} rooms is the most we can host.`,
+    minime: (p, c) => `${p} guests need at least ${c} rooms.`,
+    grande: p => `The largest room sleeps ${p}.`,
+    periodo: (a, b) => `from ${a} to ${b}`,
+    una: (camera, date, chi) => `Hello, is the ${camera} available ${date} for ${chi}?`,
+    posto: (date, chi, camere) => `Hello, do you have availability ${date} for ${chi}, in ${camere}?`,
+    prova: ' (Test from the La Vista demo website)',
+  },
+}[document.documentElement.lang]
 const m = document.getElementById('modulo'), { arrivo, partenza, adulti, bambini, camere } = m.elements
 const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10)
 const dopo = v => { const d = new Date(v + 'T12:00'); d.setDate(d.getDate() + 1); return iso(d) }
-const bella = v => new Date(v + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
+const bella = v => new Date(v + 'T12:00').toLocaleDateString(t.date, { day: 'numeric', month: 'long', year: 'numeric' })
 arrivo.min = iso(new Date())
 partenza.min = dopo(arrivo.min)
 m.addEventListener('change', () => {
@@ -15,7 +38,7 @@ m.addEventListener('change', () => {
 const posti = m.dataset.posti.split(',').map(Number), tutte = posti.length, massimo = posti[tutte - 1]
 const voci = { adulti: 2, bambini: 0, camere: 1 }
 let preferita = null // la camera scelta con "Chiedi la tripla"
-const quanti = (n, uno, molti) => `${n} ${n === 1 ? uno : molti}`
+const quanti = (n, [uno, molti]) => `${n} ${n === 1 ? uno : molti}`
 const stato = () => {
   const persone = voci.adulti + voci.bambini, minime = posti.findIndex(p => persone <= p) + 1
   return { persone, minime, stanze: Math.min(Math.max(voci.camere, minime), Math.max(minime, Math.min(tutte, persone))) }
@@ -27,11 +50,11 @@ function mostra() {
   bambini.value = voci.bambini
   camere.value = stanze
   const [chi, dove] = document.getElementById('quante').children
-  chi.textContent = quanti(persone, 'persona', 'persone')
-  dove.textContent = preferita ? preferita.nome : quanti(stanze, 'camera', 'camere')
-  document.getElementById('nota').textContent = persone === massimo ? `${massimo} persone in ${tutte} camere: di più non ne entrano.`
-    : minime > 1 ? `Per ${persone} persone servono almeno ${minime} camere.`
-    : `La camera più grande ospita ${posti[0]} persone.`
+  chi.textContent = quanti(persone, t.persone)
+  dove.textContent = preferita ? preferita.nome : quanti(stanze, t.camere)
+  document.getElementById('nota').textContent = persone === massimo ? t.pieno(massimo, tutte)
+    : minime > 1 ? t.minime(persone, minime)
+    : t.grande(posti[0])
   const fermo = { adulti: [voci.adulti === 1, persone === massimo], bambini: [voci.bambini === 0, persone === massimo], camere: [stanze === minime, stanze === Math.min(tutte, Math.max(minime, persone))] }
   for (const b of m.querySelectorAll('[data-conta]')) b.disabled = fermo[b.dataset.conta][b.dataset.passo > 0 ? 1 : 0]
 }
@@ -60,10 +83,10 @@ campo.addEventListener('focusout', e => { if (e.relatedTarget && !campo.contains
 
 m.addEventListener('submit', e => {
   e.preventDefault()
-  const { stanze } = stato(), date = `dal ${bella(arrivo.value)} al ${bella(partenza.value)}`
-  const chi = quanti(voci.adulti, 'adulto', 'adulti') + (voci.bambini ? ` e ${quanti(voci.bambini, 'bambino', 'bambini')}` : '')
-  const testo = preferita ? `Ciao, la camera ${preferita.nome} è libera ${date} per ${chi}?` : `Ciao, avete posto ${date} per ${chi}, in ${quanti(stanze, 'camera', 'camere')}?`
-  window.open(`https://wa.me/${m.dataset.numero}?text=${encodeURIComponent(testo + ' (Prova dal sito dimostrativo La Vista)')}`, '_blank', 'noopener')
+  const { stanze } = stato(), date = t.periodo(bella(arrivo.value), bella(partenza.value))
+  const chi = quanti(voci.adulti, t.adulti) + (voci.bambini ? t.e + quanti(voci.bambini, t.bambini) : '')
+  const testo = preferita ? t.una(preferita.nome, date, chi) : t.posto(date, chi, quanti(stanze, t.camere))
+  window.open(`https://wa.me/${m.dataset.numero}?text=${encodeURIComponent(testo + t.prova)}`, '_blank', 'noopener')
 })
 // "Chiedi la tripla" riporta alla richiesta con la camera e le persone già scelte.
 for (const a of document.querySelectorAll('[data-camera]')) a.addEventListener('click', () => {

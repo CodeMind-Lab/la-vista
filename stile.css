@@ -33,9 +33,14 @@ header { position:absolute; z-index:2; inset:var(--demo) 0 auto; display:flex; a
 header .logo { font-size:28px }
 .logo svg { width:auto; height:40px }
 .apri,.chiudi { display:none }
-#menu { position:static; display:flex; gap:clamp(16px,2.4vw,36px); width:auto; height:auto; margin:0; padding:0; border:0; background:none; color:inherit; overflow:visible }
+#menu { position:static; display:flex; gap:clamp(16px,2.4vw,36px); width:auto; height:auto; margin:0 0 0 auto; padding:0; border:0; background:none; color:inherit; overflow:visible }
 #menu a { display:flex; align-items:center; min-height:44px; font-weight:700; box-shadow:inset 0 0 0 var(--lava) }
 #menu a:hover { box-shadow:inset 0 -3px 0 var(--lava) }
+/* Lingue: quella della pagina è in grassetto, l'altra si tocca. */
+.lingue { order:1; display:flex; align-items:center; margin-left:clamp(16px,2.4vw,36px) }
+.lingue > * { display:grid; place-items:center; min-width:40px; min-height:44px }
+.lingue a:hover { box-shadow:inset 0 -3px 0 var(--lava) }
+.lingue [aria-current] { font-weight:700 }
 
 /* Apertura: il nome sta fra la foto e una seconda copia ritagliata sulla cupola. Misure in proporzione alla larghezza. */
 .apertura { position:relative; display:grid; grid-template-rows:minmax(0,1fr); height:calc(100svh - var(--demo)); min-height:560px; max-height:96vw }
@@ -62,6 +67,7 @@ input::-webkit-date-and-time-value { margin:0; text-align:left }
 @supports (-webkit-touch-callout:none) {
   label { position:relative }
   label:has(input:invalid)::after { content:"Scegli la data"; position:absolute; left:var(--rientro,13px); bottom:0; font-size:16px; font-weight:400; line-height:var(--altezza,52px); color:var(--grigio); pointer-events:none }
+  :lang(en) label:has(input:invalid)::after { content:"Pick a date" }
 }
 
 /* Persone: il riquadro si apre sopra il campo, o sotto quando sopra non c'è posto (classe "sotto"). */
@@ -160,7 +166,8 @@ footer :focus-visible { outline-color:var(--bianco) }
   .logo { font-size:21px } header .logo { font-size:24px } .logo svg { height:34px }
   .apri,.chiudi { display:block; min-height:var(--testata); padding:0; border:0; background:none; font-weight:700; cursor:pointer }
   .chiudi { justify-self:end }
-  #menu { position:fixed; inset:0 0 auto; width:100%; padding:0 var(--lato) 20px; border-radius:0 0 var(--tondo-barra) var(--tondo-barra); background:var(--bianco) }
+  .lingue { order:0; margin-left:auto; margin-right:12px }
+  #menu { position:fixed; inset:0 0 auto; width:100%; margin:0; padding:0 var(--lato) 20px; border-radius:0 0 var(--tondo-barra) var(--tondo-barra); background:var(--bianco) }
   #menu:not(:popover-open) { display:none }
   #menu:popover-open { display:grid; gap:0 }
   #menu::backdrop { background:var(--velo) }
