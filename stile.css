@@ -1,0 +1,195 @@
+@font-face { font-family:"Chonburi"; src:url(font/chonburi.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"Big Shoulders"; font-weight:700; src:url(font/bigshoulders-700.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"National Park"; font-weight:400; src:url(font/nationalpark-400.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"National Park"; font-weight:700; src:url(font/nationalpark-700.woff2) format("woff2"); font-display:swap }
+:root {
+  color-scheme:only light; /* Safari non deve scurire la pagina da solo */
+  --bianco:#fff; --lava:#20160d; --pietra:#e2a24b; --chiaro:#f3b765; --cielo:#a9bdc9; --riga:#d9d5cf; --grigio:#5d554c; --spento:#a39c93; --velo:rgb(32 22 13/.6); --ombra:rgb(32 22 13/.22);
+  --marchio:"Chonburi",Georgia,serif; --titoli:"Big Shoulders",Impact,sans-serif; --testo:"National Park",system-ui,sans-serif;
+  --lato:clamp(20px,3.4vw,52px); --demo:32px; --testata:76px;
+  --tondo:8px; --tondo-foto:14px; --tondo-barra:18px;
+}
+*,*::before,*::after { box-sizing:border-box }
+html,body { overflow-x:clip }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body { margin:0; background:var(--bianco); color:var(--lava); font:18px/1.5 var(--testo) }
+h1,h2,h3,p,dl,dd { margin:0; padding:0 }
+h1,h2,h3 { font-family:var(--titoli); font-weight:700; line-height:.94; text-wrap:balance; overflow-wrap:break-word; min-width:0 }
+img,svg { display:block }
+a { color:inherit; text-decoration:none }
+button,input,select { font:inherit; color:inherit }
+:focus-visible { outline:3px solid var(--lava); outline-offset:3px }
+.tasto { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:0; border-radius:var(--tondo); background:var(--pietra); color:var(--lava); font-weight:700; white-space:nowrap; cursor:pointer }
+.tasto:hover { background:var(--chiaro) }
+.tasto:active { transform:translateY(2px) }
+
+.demo { height:var(--demo); overflow:hidden; background:var(--lava); color:var(--bianco); font-size:14px; line-height:var(--demo); text-align:center; white-space:nowrap }
+.demo a { color:var(--chiaro); font-weight:700 }
+.demo a:hover { color:var(--bianco) }
+.demo a:focus-visible { outline-color:var(--bianco); outline-offset:-2px }
+
+header { position:absolute; z-index:2; inset:var(--demo) 0 auto; display:flex; align-items:center; justify-content:space-between; height:var(--testata); padding:0 var(--lato) }
+.logo { display:flex; align-items:center; gap:12px; font:24px/1 var(--marchio); white-space:nowrap }
+header .logo { font-size:28px }
+.logo svg { width:auto; height:40px }
+.apri,.chiudi { display:none }
+#menu { position:static; display:flex; gap:clamp(16px,2.4vw,36px); width:auto; height:auto; margin:0; padding:0; border:0; background:none; color:inherit; overflow:visible }
+#menu a { display:flex; align-items:center; min-height:44px; font-weight:700; box-shadow:inset 0 0 0 var(--lava) }
+#menu a:hover { box-shadow:inset 0 -3px 0 var(--lava) }
+
+/* Apertura: il nome sta fra la foto e una seconda copia ritagliata sulla cupola. Misure in proporzione alla larghezza. */
+.apertura { position:relative; display:grid; grid-template-rows:minmax(0,1fr); height:calc(100svh - var(--demo)); min-height:560px; max-height:96vw }
+.quadro { position:relative; overflow:clip; min-width:0; min-height:0; border-radius:0 0 var(--tondo-barra) var(--tondo-barra); background:var(--cielo) }
+.scena { position:absolute; inset:0 0 auto; aspect-ratio:2000/3018; translate:0 -21% }
+.scena img { position:absolute; inset:0; width:100%; height:100% }
+.scena h1 { position:absolute; inset:0; animation:nome 1.1s cubic-bezier(.2,.7,.2,1) backwards }
+.scena svg { width:100%; height:100% }
+.scena text { font-family:var(--titoli); font-weight:700; font-size:262px; fill:var(--bianco) }
+@keyframes nome { from { transform:translateY(7%) } }
+.quadro .frase { position:absolute; left:var(--lato); top:calc((612/1510 - .21)*150.9vw + 28px); max-width:17em; font-size:clamp(20px,1.7vw,28px); font-weight:700; line-height:1.3; text-wrap:balance }
+.richiesta { position:absolute; inset:auto var(--lato) 28px; padding:20px 24px 24px; border-radius:var(--tondo-barra); background:var(--bianco); scroll-margin-top:45svh }
+.richiesta .frase { display:none }
+form { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; align-items:end; gap:16px }
+label,.campo { display:grid; gap:4px; min-width:0; font-size:15px; font-weight:700 }
+input,.valore { width:100%; min-width:0; height:52px; padding:0 12px; border:1px solid var(--grigio); border-radius:var(--tondo); background:var(--bianco); font-size:17px; font-weight:400 }
+.valore { padding-right:36px; background:var(--bianco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2320160d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; line-height:1.2; text-align:left; cursor:pointer }
+#quante span { white-space:nowrap }
+#quante span:first-child::after { content:"," }
+
+/* iPhone: senza questo il campo data esce dalla sua colonna e, da vuoto, non mostra niente. */
+input { appearance:none }
+input::-webkit-date-and-time-value { margin:0; text-align:left }
+@supports (-webkit-touch-callout:none) {
+  label { position:relative }
+  label:has(input:invalid)::after { content:"Scegli la data"; position:absolute; left:var(--rientro,13px); bottom:0; font-size:16px; font-weight:400; line-height:var(--altezza,52px); color:var(--grigio); pointer-events:none }
+}
+
+/* Persone: il riquadro si apre sopra il campo, o sotto quando sopra non c'è posto (classe "sotto"). */
+.campo { position:relative }
+.scelta { position:absolute; z-index:3; left:0; bottom:calc(100% + 8px); width:max(100%,330px); padding:12px 20px 20px; border:1px solid var(--riga); border-radius:var(--tondo-barra); background:var(--bianco); box-shadow:0 12px 32px var(--ombra); font-size:17px }
+.scelta[hidden] { display:none }
+.scelta.sotto { bottom:auto; top:calc(100% + 8px) }
+.conta { display:grid; grid-template-columns:minmax(0,1fr) 44px 40px 44px; align-items:center; padding:8px 0; border-bottom:1px solid var(--riga) }
+.conta button,.fatto { min-height:44px; border:1px solid var(--grigio); border-radius:var(--tondo); background:var(--bianco); cursor:pointer; touch-action:manipulation }
+.conta button { padding:0; font-size:22px; line-height:1 }
+.conta button:hover,.fatto:hover { border-color:var(--lava); background:var(--pietra) }
+.conta button:disabled { border-color:var(--riga); background:var(--bianco); color:var(--spento); cursor:default }
+.conta output { text-align:center; font-variant-numeric:tabular-nums }
+#nota { margin:12px 0; font-size:15px; font-weight:400; line-height:1.35 }
+.fatto { width:100%; font-weight:700 }
+
+/* Camere: una alla volta. */
+.camere,.riga,.galleria,.diretto,.dove,.quartiere { max-width:1520px; margin:0 auto; padding:clamp(56px,6vw,96px) var(--lato) }
+h2 { font-size:clamp(50px,5.6vw,92px) }
+.camere h2 { margin-bottom:clamp(28px,3.4vw,52px) }
+.camere article { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:clamp(28px,4.4vw,72px); align-items:center; scroll-margin-top:24px }
+.camere article + article { margin-top:clamp(64px,7vw,112px) }
+.camere img { width:100%; height:auto; aspect-ratio:3/2; border-radius:var(--tondo-foto); object-fit:cover }
+.camere h3 { font-size:clamp(42px,3.9vw,62px) }
+.prezzo { margin-top:8px; font-weight:700 }
+.camere dl { margin:24px 0 28px }
+.camere dl div { display:grid; grid-template-columns:7em minmax(0,1fr); padding:10px 0; border-top:1px solid var(--riga) }
+.camere dl div:last-child { border-bottom:1px solid var(--riga) }
+.camere dt { color:var(--grigio) }
+
+.riga { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); gap:28px clamp(28px,4.4vw,72px); border-top:1px solid var(--riga) }
+main section { scroll-margin-top:0 }
+.riga dl { display:grid; gap:24px; font-size:clamp(20px,1.7vw,26px); line-height:1.35 }
+.riga dt,.diretto dt,.arrivare dt { font-weight:700 }
+section h3 { font-size:clamp(30px,2.4vw,38px) }
+
+/* Colazione: il testo sta in un riquadro bianco sulla foto, come la richiesta nell'apertura. */
+.colazione { position:relative; max-width:1520px; margin:0 auto; padding:0 var(--lato) }
+.colazione img { width:100%; height:auto; aspect-ratio:2/1; border-radius:var(--tondo-barra); object-fit:cover }
+.colazione div { position:absolute; left:calc(var(--lato) + 24px); bottom:24px; width:min(30em,46%); padding:28px 30px 32px; border-radius:var(--tondo-foto); background:var(--bianco) }
+.colazione p { margin-top:14px; font-size:clamp(18px,1.4vw,21px); line-height:1.4 }
+
+/* Galleria: a computer le foto si vedono tutte, su telefono si scorrono con il dito. */
+.scorri { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1.36fr) minmax(0,1.5fr); grid-auto-flow:column; grid-template-rows:auto auto; gap:16px; margin-top:clamp(28px,3.4vw,52px) }
+.scorri .cupola-vicolo { grid-row:1/3 }
+figure { min-width:0; margin:0 }
+.scorri img,.quartiere img { width:100%; height:100%; border-radius:var(--tondo-foto); object-fit:cover }
+.scorri .cupola-vicolo picture { position:relative; display:block; height:100% }
+.scorri .cupola-vicolo img { position:absolute; inset:0 }
+
+.diretto { border-top:1px solid var(--riga) }
+.diretto dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px clamp(28px,3vw,48px); margin:clamp(28px,3.4vw,52px) 0 36px; font-size:clamp(18px,1.4vw,21px); line-height:1.4 }
+.diretto dt { margin-bottom:6px; font:700 clamp(30px,2.4vw,38px)/1 var(--titoli) }
+
+.dove { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(36px,4vw,60px) clamp(28px,4.4vw,72px); border-top:1px solid var(--riga) }
+.dove > :first-child { grid-column:1/-1; display:grid; gap:20px }
+.dove > :first-child p { max-width:32em; font-size:clamp(20px,1.7vw,26px); line-height:1.35 }
+.dove h3 { margin-bottom:18px }
+.dove dl div { padding:11px 0; border-top:1px solid var(--riga) }
+.dove dl div:last-child { border-bottom:1px solid var(--riga) }
+.piedi dl div { display:flex; justify-content:space-between; gap:20px }
+.piedi dd { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap }
+.nota { margin-top:12px; color:var(--grigio); font-size:15px }
+
+.quartiere > div { container-type:inline-size; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); gap:28px 20px; margin-top:clamp(28px,3.4vw,52px) }
+.quartiere picture { display:block; aspect-ratio:3/4 }
+.quartiere .mercato picture { aspect-ratio:auto; height:calc((100cqw - 40px)/3) }
+.quartiere figcaption { margin-top:16px }
+.quartiere figcaption p { max-width:26em; margin-top:6px }
+
+.domande details { border-top:1px solid var(--riga) }
+.domande details:last-child { border-bottom:1px solid var(--riga) }
+summary { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:64px; padding:12px 0; font-size:clamp(19px,1.5vw,23px); font-weight:700; line-height:1.3; cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; flex:none; width:14px; height:14px; background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat }
+details[open] summary::after { background-size:14px 2px,0 0 }
+.domande details p { max-width:34em; padding-bottom:22px }
+.domande details a { font-weight:700 }
+
+footer { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:28px clamp(28px,4.4vw,72px); padding:48px var(--lato) 40px; border-radius:var(--tondo-barra) var(--tondo-barra) 0 0; background:var(--lava); color:var(--bianco) }
+footer :focus-visible { outline-color:var(--bianco) }
+.crediti { grid-column:1/-1; font-size:14px; text-wrap:pretty }
+.crediti a { color:var(--chiaro); font-weight:700 }
+.crediti a:hover { color:var(--bianco) }
+
+/* Finestre basse: sotto il nome non c'è posto, la frase passa nella barra della richiesta. */
+@media (min-width:801px) and (max-height:740px),(min-width:1700px) and (max-height:880px) {
+  .quadro .frase { display:none }
+  .richiesta { bottom:16px; padding:12px 24px 20px }
+  .richiesta .frase { display:block; margin-bottom:8px; font-weight:700 }
+}
+@media (max-width:800px),(max-width:1000px) and (orientation:portrait) {
+  :root { --testata:60px; --demo:28px }
+  body { font-size:17px }
+  .demo { font-size:13px } .demo a span { display:none }
+  .logo { font-size:21px } header .logo { font-size:24px } .logo svg { height:34px }
+  .apri,.chiudi { display:block; min-height:var(--testata); padding:0; border:0; background:none; font-weight:700; cursor:pointer }
+  .chiudi { justify-self:end }
+  #menu { position:fixed; inset:0 0 auto; width:100%; padding:0 var(--lato) 20px; border-radius:0 0 var(--tondo-barra) var(--tondo-barra); background:var(--bianco) }
+  #menu:not(:popover-open) { display:none }
+  #menu:popover-open { display:grid; gap:0 }
+  #menu::backdrop { background:var(--velo) }
+  #menu a { min-height:58px; font:700 38px/1 var(--titoli) }
+  .apertura { grid-template-rows:minmax(0,1fr) auto; min-height:540px; max-height:900px }
+  .scena { translate:0 -10% }
+  .quadro .frase { display:none }
+  .quadro { border-radius:0 }
+  .richiesta { position:relative; inset:auto; display:grid; gap:12px; margin-top:calc(-1*var(--tondo-barra)); padding:18px var(--lato) 20px; border-radius:var(--tondo-barra) var(--tondo-barra) 0 0 }
+  .richiesta .frase { display:block; line-height:1.35 }
+  form { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  label,.campo { font-size:14px; gap:2px }
+  .scelta { width:calc(200% + 12px) }
+  #quante span { display:block } #quante span:first-child::after { content:none }
+  input,.valore { height:48px; padding:0 8px; font-size:16px } .valore { padding-right:24px; font-size:15px; background-position:right 8px center }
+  label::after { --rientro:9px; --altezza:48px }
+  form .tasto { min-height:48px; padding:0 8px; font-size:16px; line-height:1.15; white-space:normal }
+  .camere article,.riga,.dove,.diretto dl,footer { grid-template-columns:minmax(0,1fr) }
+  .colazione { padding:0 }
+  .colazione img { aspect-ratio:4/3; border-radius:0 }
+  .colazione div { position:relative; left:0; bottom:auto; width:auto; margin-top:calc(-1*var(--tondo-barra)); padding:28px var(--lato) 0; border-radius:var(--tondo-barra) var(--tondo-barra) 0 0 }
+  .scorri { display:flex; gap:12px; margin-inline:calc(-1*var(--lato)); padding-inline:var(--lato); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--lato); scrollbar-width:none }
+  .scorri figure { flex:none; height:min(54vw,420px); scroll-snap-align:start }
+  .scorri img,.scorri .cupola-vicolo img { position:static; width:auto }
+  .quartiere > div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 14px }
+  .quartiere .mercato { grid-column:1/-1 } .quartiere .mercato picture { height:auto; aspect-ratio:3/2 }
+  .camere article { gap:20px } .camere .tasto,.diretto .tasto,footer .tasto { width:100% }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .scena h1 { animation:none }
+}
