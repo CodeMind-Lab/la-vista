@@ -1,0 +1,102 @@
+/* Guida ospiti di La Vista: colori, caratteri e angoli sono quelli del sito (../stile.css). */
+@font-face { font-family:"Chonburi"; src:url(../font/chonburi.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"Big Shoulders"; font-weight:700; src:url(../font/bigshoulders-700.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"National Park"; font-weight:400; src:url(../font/nationalpark-400.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"National Park"; font-weight:700; src:url(../font/nationalpark-700.woff2) format("woff2"); font-display:swap }
+:root {
+  color-scheme:only light; /* Safari non deve scurire la pagina da solo */
+  --bianco:#fff; --lava:#20160d; --pietra:#e2a24b; --chiaro:#f3b765; --notte:#07090c; --riga:#d9d5cf; --grigio:#5d554c; --velo:rgb(32 22 13/.74); --sfondo:#ece9e4;
+  --marchio:"Chonburi",Georgia,serif; --titoli:"Big Shoulders",Impact,sans-serif; --testo:"National Park",system-ui,sans-serif;
+  --lato:20px; --demo:28px; --testata:60px; --tondo:8px; --tondo-foto:14px; --tondo-barra:18px;
+  --foto:calc((100svh - var(--demo) - var(--testata) - 8px)/3); /* le tre foto riempiono la prima schermata */
+}
+*,*::before,*::after { box-sizing:border-box }
+html,body { overflow-x:clip }
+html { -webkit-text-size-adjust:100%; background:var(--bianco) }
+body { max-width:600px; margin:0 auto; background:var(--bianco); color:var(--lava); font:17px/1.5 var(--testo) }
+h1,h2,h3,p,dl,dd,ul { margin:0; padding:0 }
+h2,h3 { font-family:var(--titoli); font-weight:700; line-height:.94; text-wrap:balance }
+img,svg { display:block }
+a { color:inherit; text-decoration:none }
+button { font:inherit; color:inherit }
+:focus-visible { outline:3px solid var(--lava); outline-offset:3px }
+.nascosto { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.tasto { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:52px; padding:0 22px; border:0; border-radius:var(--tondo); background:var(--pietra); color:var(--lava); font-weight:700; cursor:pointer }
+.tasto:hover { background:var(--chiaro) }
+.tasto:active { transform:translateY(2px) }
+
+.demo { height:var(--demo); overflow:hidden; background:var(--lava); color:var(--bianco); font-size:13px; line-height:var(--demo); text-align:center; white-space:nowrap }
+.demo a { color:var(--chiaro); font-weight:700 }
+.demo a span { display:none }
+.demo a:focus-visible { outline-color:var(--bianco); outline-offset:-2px }
+header { display:flex; align-items:center; height:var(--testata); padding:0 var(--lato) }
+h1 { margin-right:auto; font:21px/1 var(--marchio) }
+.logo { display:flex; align-items:center; gap:10px; min-height:44px; white-space:nowrap }
+.logo svg { width:auto; height:34px }
+.lingue { display:flex }
+.lingue > * { display:grid; place-items:center; min-width:38px; min-height:44px }
+.lingue [aria-current] { font-weight:700 }
+.scrivi { display:grid; place-items:center; min-height:44px; margin-left:6px; padding-left:8px; font-weight:700; white-space:nowrap }
+
+/* I tre momenti: una foto ciascuno, si tocca e si apre. Con uno aperto, gli altri due diventano strisce. */
+summary { position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:var(--foto); min-height:150px; padding:0 var(--lato) 16px; overflow:clip; background:var(--notte); color:var(--bianco); list-style:none; cursor:pointer }
+summary::-webkit-details-marker { display:none }
+summary:focus-visible { outline-color:var(--pietra); outline-offset:-5px }
+summary img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+summary h2 { position:relative; font-size:clamp(56px,19vw,112px) }
+summary p { position:relative; font-weight:700; line-height:1.3 }
+details + details { border-top:4px solid var(--bianco) }
+/* Arrivo: la foto è spostata a destra, così il nome resta sul muro scuro e la cupola è libera. */
+#arrivo summary img { left:16%; width:130%; max-width:none; object-position:50% 47% }
+#soggiorno summary img { object-position:50% 56% }
+#soggiorno summary { align-items:center; justify-content:center; padding-bottom:0; color:var(--lava); text-align:center }
+#soggiorno summary p { margin-top:10px }
+#partenza summary img { object-position:50% 100% }
+#partenza summary::before { content:""; position:absolute; z-index:1; inset:30% 0 0; background:linear-gradient(transparent,var(--velo)) }
+#partenza summary > :not(picture) { z-index:2 }
+main:has([open]) details:not([open]) summary { height:92px; min-height:0; padding-bottom:12px }
+main:has([open]) details:not([open]) summary h2 { font-size:52px }
+main:has([open]) details:not([open]) summary p { display:none }
+main:has([open]) #soggiorno:not([open]) summary { padding-bottom:0 }
+
+.contenuto { padding:24px var(--lato) 40px; animation:apri .35s cubic-bezier(.2,.7,.2,1) }
+@keyframes apri { from { transform:translateY(14px) } }
+section { scroll-margin-top:14px }
+section + section { margin-top:40px }
+.wifi + section { margin-top:20px }
+h3 { font-size:40px }
+section picture { display:block; margin:0 calc(-1*var(--lato)) 18px }
+section picture img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover }
+section > p { margin-top:8px; color:var(--grigio); text-wrap:pretty }
+.wifi dl { display:grid; grid-template-columns:auto 1fr; gap:2px 18px; margin:8px 0 16px; font-size:20px }
+.wifi div { display:contents }
+.wifi dt { color:var(--grigio) }
+.wifi dd { font-weight:700 }
+.salti { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px; margin-bottom:28px }
+.salti a { display:flex; align-items:center; min-height:46px; border-bottom:1px solid var(--riga); font-weight:700 }
+.voci div { padding:13px 0; border-top:1px solid var(--riga) }
+.voci dt { font-weight:700 }
+.voci dd { color:var(--grigio); text-wrap:pretty }
+.voci a { padding-block:10px; color:var(--lava); font-weight:700; white-space:nowrap }
+h3 + .voci div:first-child,h3 + .posti li:first-child,.contenuto > section:first-child .voci div:first-child { border-top:0 }
+.posti { list-style:none }
+.posti li { border-top:1px solid var(--riga) }
+.posti a { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 14px; padding:13px 0 }
+.posti strong { font-size:19px; line-height:1.35 }
+.min { font-weight:700; white-space:nowrap }
+.testo { grid-column:1/-1; color:var(--grigio); text-wrap:pretty }
+@media (hover:hover) { .posti a:hover strong,.salti a:hover,.voci a:hover,.scrivi:hover { color:#8a5410 } }
+.contenuto > .tasto { margin-top:36px }
+
+footer { display:grid; gap:10px; padding:28px var(--lato) 32px; background:var(--lava); color:var(--bianco); font-size:14px; text-wrap:pretty }
+footer a { padding-block:12px; color:var(--chiaro); font-weight:700 }
+footer a:hover { color:var(--bianco) }
+footer a:focus-visible { outline-color:var(--bianco) }
+
+/* Sul computer la guida resta una colonna, come sul telefono. */
+@media (min-width:700px) {
+  html { background:var(--sfondo) }
+  #arrivo summary img { left:22%; width:100%; object-position:50% 45% }
+}
+@media (max-width:350px) { header { --lato:12px } h1 { font-size:18px } .logo { gap:7px } .logo svg { height:28px } .lingue > * { min-width:32px } .scrivi { margin-left:0; font-size:15px } }
+@media (prefers-reduced-motion:reduce) { .contenuto { animation:none } }
